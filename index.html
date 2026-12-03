@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AIRUN 2.0 · Жаратман МУУН 2026</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='5' fill='%232650d8'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <!--
+      Типографика: без длинного тире, без точки в конце заголовков,
+      строки рвутся по смыслу (<br>), предлоги привязаны неразрывным
+      пробелом. Акцентные слова в <em>: синий, острый (SHRP), с наклоном.
+    -->
+    <div id="stage">
+      <canvas id="swarm"></canvas>
+
+      <!-- Обложка: ядро роя и марка AIRUN 2.0 -->
+      <section class="slide" data-id="cover">
+        <div class="abs center-x" style="top: 728px">
+          <h1 class="wordmark split">AIRUN <span class="ver">2.0</span></h1>
+        </div>
+      </section>
+
+      <!-- 1 · Сначала была идея, но в нас никто не верил: искра и три гиганта -->
+      <section class="slide bridge" data-id="idea">
+        <div class="abs center-x" style="top: 90px" data-step="0" data-until="0">
+          <h2 class="display split">Сначала была <em>идея</em></h2>
+        </div>
+        <div class="abs center-x" style="top: 64px" data-step="1">
+          <h2 class="display split">Но в&nbsp;нас <em>никто не&nbsp;верил</em></h2>
+          <p class="lead muted split" style="margin-top: 14px">«Зачем что-то делать, когда уже есть они?»</p>
+        </div>
+        <div class="row3 abs" style="top: 690px" data-step="1">
+          <div class="cell"><div class="label">ChatGPT</div></div>
+          <div class="cell"><div class="label">ElevenLabs</div></div>
+          <div class="cell"><div class="label">Gemini</div></div>
+        </div>
+        <div class="caption abs center-x" style="top: 960px" data-step="1">наша идея</div>
+      </section>
+
+      <!-- 2 · Всё равно начали строить AIRUN 1.0 -->
+      <section class="slide bridge" data-id="build">
+        <div class="abs center-x" style="top: 90px">
+          <h2 class="display split">Мы всё равно начали строить <em>AIRUN</em></h2>
+        </div>
+        <p class="lead muted split abs center-x" style="top: 920px">Первая версия</p>
+      </section>
+
+      <!-- 3 · Первые результаты очень хорошие → но мировые модели ушли вперёд (столбцы условные, без чисел) -->
+      <section class="slide bridge" data-id="first">
+        <div class="abs center-x" style="top: 70px" data-step="0" data-until="0">
+          <h2 class="display split">Первые результаты были<br /><em>очень хорошими</em></h2>
+        </div>
+        <div class="abs center-x" style="top: 70px" data-step="1">
+          <h2 class="display split">Но <em>разрыв сохранился</em></h2>
+          <p class="lead muted split" style="margin-top: 14px">Пока мы строили первую версию,<br />мировые модели ушли ещё дальше</p>
+        </div>
+        <div class="bar-name mine abs" style="left: 960px; top: 820px; font-size: 34px" data-step="0" data-until="0">Airun</div>
+        <div class="bar-name mine abs" style="left: 660px; top: 820px; font-size: 34px" data-step="1">Airun</div>
+        <div class="bar-name abs" style="left: 1060px; top: 820px; font-size: 34px" data-step="1">Мировые модели</div>
+      </section>
+
+      <!-- 4 · Airun становился умнее: на кривой — замеры и статьи (числа лендинга) -->
+      <section class="slide bridge" data-id="better">
+        <div class="abs center-x" style="top: 70px">
+          <h2 class="display split">С&nbsp;каждым разом Airun<br />становился <em>всё умнее</em></h2>
+        </div>
+        <div class="mark abs" style="left: 500px; top: 640px">PIQA<small>79,15&nbsp;%</small></div>
+        <div class="mark abs" style="left: 820px; top: 580px">BoolQ<small>90,54&nbsp;%</small></div>
+        <div class="mark abs" style="left: 1150px; top: 490px">5&nbsp;научных статей<small>ACL Anthology, arXiv</small></div>
+        <div class="mark abs" style="left: 1470px; top: 380px">3-е&nbsp;место<small>LoResMT, перевод</small></div>
+        <p class="lead muted split abs center-x" style="top: 920px">Наши замеры, статьи и&nbsp;разработки</p>
+      </section>
+
+      <!-- 5 · Сначала научился отвечать корректно на кыргызском -->
+      <section class="slide bridge" data-id="llm">
+        <div class="abs center-x" style="top: 70px">
+          <div class="eyebrow">Сначала</div>
+          <h2 class="display split" style="margin-top: 14px">Отвечать <em>корректно на&nbsp;кыргызском</em></h2>
+        </div>
+        <p class="lead muted split abs center-x" style="top: 920px">Airun научился понимать вопрос и&nbsp;отвечать</p>
+      </section>
+
+      <!-- 5 · Свой синтез речи: звуковая волна -->
+      <section class="slide bridge" data-id="tts">
+        <div class="abs center-x" style="top: 70px">
+          <div class="eyebrow">Потом</div>
+          <h2 class="display split" style="margin-top: 14px">Свой <em>синтез речи</em></h2>
+        </div>
+        <p class="lead muted split abs center-x" style="top: 920px">Airun заговорил по-кыргызски</p>
+      </section>
+
+      <!-- 6 · Распознавание речи: микрофон -->
+      <section class="slide bridge" data-id="asr">
+        <div class="abs center-x" style="top: 70px">
+          <div class="eyebrow">Потом</div>
+          <h2 class="display split" style="margin-top: 14px">Своё <em>распознавание речи</em></h2>
+        </div>
+        <p class="lead muted split abs center-x" style="top: 920px">Airun начал слышать кыргызскую речь</p>
+      </section>
+
+      <!-- 7 · Переводчик: две реплики -->
+      <section class="slide bridge" data-id="mt">
+        <div class="abs center-x" style="top: 70px">
+          <div class="eyebrow">Потом</div>
+          <h2 class="display split" style="margin-top: 14px">Свой <em>переводчик</em></h2>
+        </div>
+        <p class="lead muted split abs center-x" style="top: 920px">Кыргызский и&nbsp;русский, в&nbsp;обе стороны</p>
+      </section>
+
+      <!-- 8 · Цикл AIRUN 1.0 завершён: три узла на одной орбите вокруг ядра -->
+      <section class="slide bridge" data-id="cycle">
+        <div class="abs center-x" style="top: 64px">
+          <h2 class="display split">Цикл <em>AIRUN 1.0</em> завершён</h2>
+          <p class="lead muted split" style="margin-top: 10px">Экосистема из&nbsp;четырёх продуктов</p>
+        </div>
+        <div class="nodes"></div>
+      </section>
+
+      <!-- 9 · Etnomedia: субтитры -->
+      <section class="slide" data-id="etno">
+        <div class="abs col" style="left: 120px; top: 190px; width: 1040px">
+          <div class="eyebrow">И&nbsp;тут всё окупилось</div>
+          <h2 class="display split" style="margin-top: 22px">К&nbsp;нам пришла<br /><em>Etnomedia</em></h2>
+          <p class="lead muted split" style="margin-top: 28px">Автоматический перевод субтитров фильмов:<br />с&nbsp;русского на&nbsp;кыргызский и&nbsp;обратно</p>
+          <p class="lead split" style="margin-top: 56px" data-step="1">Выяснилось, что ElevenLabs распознаёт<br />кыргызскую речь <em>не&nbsp;так хорошо, как Airun</em></p>
+        </div>
+      </section>
+
+      <!-- 10 · Banks.kg: экономические статьи -->
+      <section class="slide" data-id="banks">
+        <div class="abs col" style="left: 120px; top: 190px; width: 1040px">
+          <div class="eyebrow">Потом</div>
+          <h2 class="display split" style="margin-top: 22px">К&nbsp;нам пришёл<br /><em>Banks.kg</em></h2>
+          <p class="lead muted split" style="margin-top: 28px">Перевод экономических статей<br />с&nbsp;русского на&nbsp;кыргызский</p>
+          <p class="lead split" style="margin-top: 56px" data-step="1">Оказалось, что ChatGPT переводит<br />на&nbsp;кыргызский <em>не&nbsp;так хорошо, как Airun</em></p>
+        </div>
+      </section>
+
+      <!-- 11 · Жогорку Кенеш: общественная приёмная -->
+      <section class="slide" data-id="kenesh">
+        <div class="abs col" style="left: 120px; top: 190px; width: 1040px">
+          <div class="eyebrow">Потом</div>
+          <h2 class="display split" style="margin-top: 22px">К&nbsp;нам пришёл<br /><em>Жогорку Кенеш</em></h2>
+          <p class="lead muted split" style="margin-top: 28px">Распознавание речи Airun<br />для новой общественной приёмной</p>
+          <p class="lead split" style="margin-top: 56px" data-step="1">Оказалось, что даже Gemini слышит и&nbsp;говорит<br />по-кыргызски <em>не&nbsp;так хорошо, как Airun</em></p>
+        </div>
+      </section>
+
+      <!-- 12 · Всё больше компаний -->
+      <section class="slide bridge" data-id="scale">
+        <div class="abs center-x" style="top: 64px">
+          <h2 class="display split">Компании становились<br /><em>всё крупнее</em></h2>
+        </div>
+        <div class="row3 abs" style="top: 820px">
+          <div class="cell"><div class="label">Госсектор</div></div>
+          <div class="cell"><div class="label">Банки</div></div>
+          <div class="cell"><div class="label">Ритейл</div></div>
+        </div>
+        <p class="lead split abs center-x" style="top: 950px">И&nbsp;мы поняли, что готовы строить <em>AIRUN 2.0</em></p>
+      </section>
+
+      <!-- 13 · AIRUN 2.0: своя суверенная модель -->
+      <section class="slide bridge" data-id="v2">
+        <div class="abs center-x" style="top: 70px">
+          <h2 class="headline split">Своя <em>суверенная модель</em></h2>
+        </div>
+        <div class="abs center-x" style="top: 700px">
+          <h1 class="wordmark split">AIRUN <span class="ver">2.0</span></h1>
+        </div>
+        <p class="lead muted split abs center-x" style="top: 900px">Полностью создана в&nbsp;Кыргызстане. <em>Сегодня она готова</em></p>
+      </section>
+
+      <!-- 14 · Датасет -->
+      <section class="slide" data-id="data">
+        <div class="abs col" style="left: 120px; top: 200px; width: 900px">
+          <div class="number-xl grad"><span class="count" data-to="200">200</span></div>
+          <h2 class="headline split" style="margin-top: 8px">миллиардов токенов</h2>
+          <p class="lead muted split" style="margin-top: 28px">Мы собрали <em>самый большой датасет</em><br />в&nbsp;стране</p>
+        </div>
+      </section>
+
+      <!-- 15 · Рассуждение на кыргызском: вопрос → рассуждение → ответ -->
+      <section class="slide" data-id="reason">
+        <div class="abs center-x" style="top: 84px">
+          <h2 class="display split">Airun <em>рассуждает</em> на&nbsp;кыргызском</h2>
+        </div>
+        <div class="row3 abs" style="top: 730px">
+          <div class="cell"><div class="ky-word split">Суроо</div><div class="caption">вопрос</div></div>
+          <div class="cell"><div class="ky-word split">Ой жүгүртүү</div><div class="caption">рассуждение</div></div>
+          <div class="cell"><div class="ky-word split">Жооп</div><div class="caption">ответ</div></div>
+        </div>
+        <p class="lead muted split abs center-x" style="top: 930px">Теперь мы строим ИИ-агентов, которые думают по-кыргызски</p>
+      </section>
+
+      <!-- 16 · Своя поисковая система внутри модели -->
+      <section class="slide" data-id="search">
+        <div class="abs col" style="left: 120px; top: 250px; width: 1040px">
+          <div class="eyebrow">Внутри модели</div>
+          <h2 class="display split" style="margin-top: 22px">Своя<br /><em>поисковая система</em></h2>
+          <p class="lead muted split" style="margin-top: 28px">Airun всегда в&nbsp;курсе актуальных<br />новостей Кыргызстана</p>
+        </div>
+      </section>
+
+      <!-- 17 · Кыргызстан может сам: искры (люди) собираются в карту страны -->
+      <section class="slide bridge" data-id="youth">
+        <div class="abs center-x" style="top: 70px">
+          <h2 class="display split">Кыргызстан может создавать<br /><em>передовые технологии сам</em></h2>
+        </div>
+        <p class="lead muted split abs center-x" style="top: 930px" data-step="0" data-until="0">У&nbsp;нас достаточно молодых, умных и&nbsp;перспективных людей</p>
+        <p class="lead muted split abs center-x" style="top: 960px" data-step="1">Они создают и&nbsp;укрепляют позиции страны в&nbsp;мире</p>
+      </section>
+
+      <!-- Диалог: внучка спрашивает дедушку о бабушке (озвучка на кыргызском) -->
+      <section class="slide" data-id="demo">
+        <div class="halo" data-side="left" style="left: 560px; top: 480px"></div>
+        <div class="halo" data-side="right" style="left: 1360px; top: 480px"></div>
+        <div class="eyebrow abs center-x" style="top: 64px">Голоса синтезированы Airun</div>
+        <h2 class="headline abs center-x split" style="top: 112px">Послушайте, <em>как звучит Airun</em></h2>
+        <div class="speaker abs" data-side="left" style="left: 560px; top: 755px">Дедушка</div>
+        <div class="speaker abs" data-side="right" style="left: 1360px; top: 755px">Внучка</div>
+        <div class="subs abs center-x">
+          <p class="sub-ky"></p>
+          <p class="sub-ru"></p>
+        </div>
+        <form class="live-input abs center-x" hidden>
+          <button type="button" class="who">Айзат</button>
+          <input type="text" placeholder="Фраза на кыргызском · Enter озвучить · Tab голос · Esc закрыть" autocomplete="off" />
+        </form>
+      </section>
+
+      <!-- Финал: знак → QR-код на airun.kg -->
+      <section class="slide" data-id="final">
+        <div class="abs center-x" style="top: 760px" data-step="0" data-until="0">
+          <h2 class="display split">Будущее заговорит<br />и&nbsp;<em>по-кыргызски</em></h2>
+        </div>
+        <div class="abs col" style="left: 120px; top: 300px; width: 900px" data-step="1">
+          <h2 class="display split">Попробуйте <em>Airun</em><br />прямо сейчас</h2>
+          <p class="lead muted split" style="margin-top: 36px">Наведите камеру телефона<br />на&nbsp;код из&nbsp;частиц</p>
+          <p class="url split" style="margin-top: 56px">airun.kg</p>
+        </div>
+        <div class="caption abs" style="right: 96px; bottom: 44px" data-step="0" data-until="0">Спасибо!</div>
+      </section>
+
+      <div id="hud" hidden><span class="hud-slide"></span><span class="hud-time"></span></div>
+      <div id="progress"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

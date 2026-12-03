@@ -1,0 +1,597 @@
+/* Полная вариативная Geologica: вес, наклон и «острота» (SHRP) —
+   на них держатся акценты, без второй гарнитуры. */
+@import "@fontsource-variable/geologica/full.css";
+
+/* Токены — из DESIGN.md сайта: белый холст, один синий, Geologica 250/350. */
+:root {
+  --canvas: #ffffff;
+  --ink: #0a1024;
+  --ink-body: #3c4460;
+  --ink-muted: #6c7590;
+  --hairline: #e3e8f3;
+  --brand: #2650d8;
+  --blue-200: #c7d7ff;
+  --blue-300: #8fb0ff;
+  --night: #050a1c;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--canvas);
+  transition: background-color 2.8s cubic-bezier(0.45, 0, 0.55, 1);
+  cursor: none;
+}
+body.show-cursor {
+  cursor: default;
+}
+body.night {
+  background: var(--night);
+}
+
+body {
+  font-family: "Geologica Variable", system-ui, sans-serif;
+  font-weight: 350;
+  color: var(--ink-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Сцена 1920×1080, вписывается в окно масштабом. */
+#stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+}
+
+#swarm {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.slide.active {
+  visibility: visible;
+}
+
+.abs {
+  position: absolute;
+}
+.center-x {
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+
+/* ── типографика ── */
+.display {
+  font-weight: 250;
+  font-size: 96px;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.mega {
+  font-size: 168px;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.headline {
+  font-weight: 250;
+  font-size: 64px;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.ky {
+  font-weight: 250;
+  font-size: 76px;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--brand);
+}
+.lead {
+  font-size: 42px;
+  line-height: 1.3;
+  color: var(--ink-body);
+}
+.label {
+  font-size: 44px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.caption {
+  font-size: 32px;
+  line-height: 1.35;
+  color: var(--ink-muted);
+}
+.eyebrow {
+  font-size: 30px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+.source {
+  font-size: 24px;
+  color: var(--ink-muted);
+  letter-spacing: 0.01em;
+}
+.muted {
+  color: var(--ink-muted);
+}
+.brand {
+  color: var(--brand);
+}
+
+/* Акцент: синий и острый (ось SHRP), без наклона — та же Geologica */
+em {
+  font-style: normal;
+  font-variation-settings: "SHRP" 100;
+  color: var(--brand);
+}
+/* Крупные цифры и марка — переход внутри синего (как кнопка на сайте) */
+.grad .line,
+.grad .count {
+  background: linear-gradient(100deg, #1a39a4 0%, #2650d8 45%, #5580ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.url {
+  font-weight: 250;
+  font-size: 84px;
+  letter-spacing: -0.02em;
+  color: var(--brand);
+  font-variation-settings: "SHRP" 100;
+}
+
+/* строки выезжают из-под маски — как заголовок героя на сайте */
+.split .line-mask {
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* ── сетки ── */
+.row4,
+.row3 {
+  left: 60px;
+  right: 60px;
+  display: grid;
+  text-align: center;
+}
+.row4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.row3 {
+  left: 90px;
+  right: 90px;
+  grid-template-columns: repeat(3, 1fr);
+}
+.cell {
+  padding: 0 16px;
+}
+.ky-word {
+  font-weight: 250;
+  font-size: 72px;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.cell .caption {
+  margin-top: 8px;
+}
+
+.number-xl {
+  font-weight: 250;
+  font-size: 260px;
+  line-height: 0.9;
+  color: var(--brand);
+  letter-spacing: -0.04em;
+}
+.ring-num {
+  transform: translate(-50%, -50%);
+  font-weight: 250;
+  font-size: 118px;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.ring-num small {
+  font-size: 0.45em;
+  color: var(--brand);
+  margin-left: 6px;
+}
+
+.uses {
+  list-style: none;
+  margin-top: 64px;
+  display: grid;
+  gap: 34px;
+}
+.uses li {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  align-items: baseline;
+  font-size: 40px;
+  line-height: 1.25;
+}
+.uses b {
+  font-weight: 350;
+  color: var(--brand);
+  font-size: 48px;
+}
+
+/* пары «кофейня → модель»: слева образ, справа что он значит */
+/* Пункты кофейни: у каждого ровно две строки — образ и что он значит */
+.pairs {
+  list-style: none;
+  margin-top: 56px;
+  display: grid;
+  gap: 34px;
+}
+.pairs li {
+  display: grid;
+  gap: 4px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.pairs b {
+  font-weight: 350;
+  font-size: 44px;
+  color: var(--ink);
+}
+.pairs span {
+  font-size: 36px;
+  color: var(--brand);
+}
+
+/* Весь город в одном окне: две колонки, у пункта ровно две строки */
+.city {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 64px;
+}
+.city li {
+  display: grid;
+  gap: 4px;
+  white-space: nowrap;
+}
+.city b {
+  font-weight: 350;
+  font-size: 40px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.city span {
+  font-size: 30px;
+  line-height: 1.25;
+  color: var(--ink-muted);
+}
+
+/* Вводная: крупные цифры */
+.stat {
+  font-weight: 250;
+  font-size: 150px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 18px;
+}
+.stat small {
+  font-size: 0.45em;
+  margin-left: 6px;
+}
+.stats .label {
+  white-space: nowrap;
+  font-size: 34px;
+  line-height: 1.3;
+  color: var(--ink-body);
+}
+.grad.stat,
+.grad.stat small {
+  background: linear-gradient(100deg, #1a39a4 0%, #2650d8 45%, #5580ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nodes .node {
+  position: absolute;
+  transform: translate(-50%, 0);
+  font-size: 30px;
+  color: var(--ink);
+  white-space: nowrap;
+  text-align: center;
+}
+.nodes .node small {
+  display: block;
+  font-size: 24px;
+  color: var(--ink-muted);
+}
+
+/* ── тёмная сцена демо ── */
+.dark .headline {
+  color: #fff;
+}
+.dark .eyebrow {
+  color: var(--blue-300);
+}
+.live-input input::placeholder {
+  color: var(--ink-muted);
+}
+.live i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--brand);
+  margin-right: 16px;
+  vertical-align: 3px;
+  animation: blink 1.6s infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+.speaker {
+  transform: translateX(-50%);
+  font-size: 36px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #aab1c5;
+  transition: color 0.6s var(--ease);
+}
+
+.subs {
+  bottom: 44px;
+  padding: 0 200px;
+}
+.sub-ky {
+  font-weight: 250;
+  font-size: 46px;
+  line-height: 1.2;
+  color: var(--ink);
+  min-height: 1.2em;
+}
+.sub-ru {
+  margin-top: 14px;
+  font-size: 32px;
+  line-height: 1.3;
+  color: var(--ink-muted);
+  min-height: 1.3em;
+}
+.live-input {
+  bottom: 230px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  pointer-events: auto;
+}
+.live-input input,
+.live-input .who {
+  font: inherit;
+  font-size: 32px;
+  color: var(--ink);
+  background: var(--blue-50, #eef3ff);
+  border: 1px solid var(--blue-200);
+  border-radius: 999px;
+  padding: 16px 28px;
+  outline: none;
+}
+.live-input input {
+  width: 1100px;
+}
+.live-input.busy input {
+  opacity: 0.5;
+}
+
+/* `display` в правилах ниже перебивает атрибут hidden — возвращаем его. */
+[hidden] {
+  display: none !important;
+}
+
+/* ── служебное ── */
+#progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--brand);
+  opacity: 0.5;
+  transition: width 0.9s var(--ease);
+}
+#hud {
+  position: absolute;
+  right: 32px;
+  top: 24px;
+  display: flex;
+  gap: 24px;
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+  background: rgba(255, 255, 255, 0.8);
+  padding: 8px 18px;
+  border-radius: 12px;
+}
+#hud.over .hud-time {
+  color: #c0392b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live i {
+    animation: none;
+  }
+}
+
+/* имя говорящего — цветом его шара */
+.speaker[data-side="left"].on {
+  color: var(--brand);
+}
+.speaker[data-side="right"].on {
+  color: #db2777;
+}
+
+/* ореол за шаром — свет, а не частицы; яркость ведёт голос */
+.halo {
+  position: absolute;
+  width: 760px;
+  height: 760px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: -1; /* под холстом роя: свет за шаром, а не поверх */
+}
+/* Марка обложки — как знак в шапке лендинга (Geologica, прописные,
+   разрядка 0,24 em, фирменный синий). На кегле 128 px вес 250 читается
+   плотнее, чем на 20 px в шапке, поэтому здесь 170. Разрядка — только
+   у AIRUN: «2.0» с ней рассыпалось на три знака, номер набран плотно. */
+.wordmark {
+  font-weight: 170;
+  font-size: 128px;
+  line-height: 1;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--brand);
+  white-space: nowrap;
+}
+.wordmark .ver {
+  letter-spacing: 0.01em;
+  /* пробел после N несёт разрядку 0,24 em — забираем её почти всю */
+  margin-left: -0.07em;
+}
+.halo[data-side="left"] {
+  background: radial-gradient(circle, transparent 30%, rgba(85, 128, 255, 0.16) 40%, rgba(85, 128, 255, 0.05) 52%, transparent 66%);
+}
+.halo[data-side="right"] {
+  background: radial-gradient(circle, transparent 30%, rgba(244, 114, 182, 0.18) 40%, rgba(244, 114, 182, 0.06) 52%, transparent 66%);
+}
+
+/* Кнопка «чёрный экран» на кликере: зал смотрит на спикера */
+#blank {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s var(--ease);
+  z-index: 10;
+}
+body.blanked #blank {
+  opacity: 1;
+}
+
+/* О чём поговорим: пять тезисов, слева от каждого — сгусток роя */
+.agenda {
+  list-style: none;
+  counter-reset: thesis;
+  width: 1500px;
+}
+.agenda li {
+  counter-increment: thesis;
+  height: 118px;
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  font-size: 56px;
+  font-weight: 250;
+  line-height: 1.1;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.agenda li::before {
+  content: "0" counter(thesis);
+  font-size: 30px;
+  font-weight: 350;
+  letter-spacing: 0.06em;
+  color: var(--brand);
+  width: 56px;
+}
+
+/* Столбцы замеров: подписи над и под столбцами из частиц */
+.bar-val,
+.bar-name,
+.bar-set {
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: nowrap;
+}
+.bar-val {
+  font-size: 32px;
+  font-weight: 250;
+  color: var(--ink-muted);
+}
+.bar-val.mine {
+  color: var(--brand);
+  font-weight: 350;
+}
+.bar-name {
+  font-size: 22px;
+  color: var(--ink-muted);
+}
+.bar-name.mine {
+  color: var(--brand);
+}
+.bar-set {
+  font-size: 44px;
+  color: var(--ink);
+}
+.bar-set small {
+  display: block;
+  margin-top: 4px;
+  font-size: 26px;
+  color: var(--brand);
+}
+
+/* Подпись у огонька на карте */
+.pin {
+  transform: translateX(-50%);
+  font-size: 30px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand);
+  white-space: nowrap;
+}
+
+/* Отметка на кривой роста: замер или статья */
+.mark {
+  transform: translate(-50%, -100%);
+  font-size: 32px;
+  color: var(--brand);
+  text-align: center;
+  white-space: nowrap;
+}
+.mark small {
+  display: block;
+  font-size: 24px;
+  color: var(--ink-muted);
+}
+
+/* Запись видео: без курсора и служебных плашек */
+body.capture,
+body.capture * {
+  cursor: none !important;
+}
+body.capture #hud {
+  display: none !important;
+}
